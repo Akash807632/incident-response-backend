@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+
+}
+
+// user and incident schema or models
+
+model User{
+    id        String      @id @default(cuid())
+    username  String   @unique
+    email     String   @unique
+    password  String
+    isActive  Boolean  @default(true)
+    incidents Incident[]
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}
+
+
+//incident model
+model Incident{
+    id          String   @id @default(cuid())
+    title       String
+    description String?
+    status      String   @default("OPEN")
+    priority    String   @default("MEDIUM")
+    createdBy   String
+    creator     User     @relation(fields: [createdBy], references: [id])
+
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+}
