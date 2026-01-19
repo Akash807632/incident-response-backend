@@ -17,6 +17,7 @@ model User{
     password  String
     isActive  Boolean  @default(true)
     incidents Incident[]
+    messages  Message[]
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
 }
@@ -31,7 +32,19 @@ model Incident{
     priority    String   @default("MEDIUM")
     createdBy   String
     creator     User     @relation(fields: [createdBy], references: [id])
-
+    messages    Message[]
     createdAt   DateTime @default(now())
     updatedAt   DateTime @updatedAt
+}
+
+model Message {
+  id         String   @id @default(cuid())   // Unique ID
+  content    String                           // Chat text
+  incidentId String                           // FK to Incident
+  userId     String                           // FK to User
+
+  incident   Incident @relation(fields: [incidentId], references: [id])
+  user       User     @relation(fields: [userId], references: [id])
+
+  createdAt  DateTime @default(now())
 }
